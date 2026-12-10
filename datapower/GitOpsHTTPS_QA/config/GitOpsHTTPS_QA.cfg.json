@@ -1,7 +1,93 @@
 {
-  "@build":"394418",
-  "@timestamp":"Thu Dec 10 02:36:18 2026",
+  "@build":"394417",
+  "@timestamp":"Thu Dec 10 03:18:08 2026",
   "configuration":[
+    {
+      "DomainSettings":{
+        "@name":"default",
+        "mAdminState":"enabled",
+        "PasswordTreatment":"none",
+        "ConfigDir":"config:///"
+      }
+    },
+    {
+      "PasswordAlias":{
+        "@name":"datapower",
+        "mAdminState":"enabled"
+      }
+    },
+    {
+      "PasswordAlias":{
+        "@name":"ldap-pwd",
+        "mAdminState":"enabled"
+      }
+    },
+    {
+      "PasswordAlias":{
+        "@name":"map-password",
+        "mAdminState":"enabled"
+      }
+    },
+    {
+      "PasswordAlias":{
+        "@name":"mcpKeyCorrectPass",
+        "mAdminState":"enabled"
+      }
+    },
+    {
+      "PasswordAlias":{
+        "@name":"mcpKeyIncorrectPass",
+        "mAdminState":"enabled"
+      }
+    },
+    {
+      "PasswordAlias":{
+        "@name":"monica-pat",
+        "mAdminState":"enabled"
+      }
+    },
+    {
+      "PasswordAlias":{
+        "@name":"mpeddi",
+        "mAdminState":"enabled"
+      }
+    },
+    {
+      "PasswordAlias":{
+        "@name":"mypat",
+        "mAdminState":"enabled"
+      }
+    },
+    {
+      "PasswordAlias":{
+        "@name":"passwordalias",
+        "mAdminState":"enabled"
+      }
+    },
+    {
+      "PasswordAlias":{
+        "@name":"rpmrhel9mp",
+        "mAdminState":"enabled"
+      }
+    },
+    {
+      "PasswordAlias":{
+        "@name":"sftpuser-rhel",
+        "mAdminState":"enabled"
+      }
+    },
+    {
+      "PasswordAlias":{
+        "@name":"test120-pwd",
+        "mAdminState":"enabled"
+      }
+    },
+    {
+      "PasswordAlias":{
+        "@name":"test_ldap_password",
+        "mAdminState":"enabled"
+      }
+    },
     {
       "CryptoCertificate":{
         "@name":"github-cert",
@@ -9,6 +95,33 @@
         "Filename":"cert:///github.com.cer",
         "PasswordAlias":"off",
         "IgnoreExpiration":"off"
+      }
+    },
+    {
+      "CryptoCertificate":{
+        "@name":"github-moni",
+        "mAdminState":"enabled",
+        "Filename":"cert:///github.com.cer",
+        "PasswordAlias":"off",
+        "IgnoreExpiration":"off"
+      }
+    },
+    {
+      "CryptoValCred":{
+        "@name":"github-moni",
+        "mAdminState":"enabled",
+        "Certificate":[
+          "github-moni"
+        ],
+        "CertValidationMode":"legacy",
+        "UseCRL":"on",
+        "RequireCRL":"off",
+        "CRLDPHandling":"ignore",
+        "InitialPolicySet":[
+          "2.5.29.32.0"
+        ],
+        "ExplicitPolicy":"off",
+        "CheckDates":"on"
       }
     },
     {
@@ -30,98 +143,6 @@
       }
     },
     {
-      "DomainSettings":{
-        "@name":"default",
-        "mAdminState":"enabled",
-        "PasswordTreatment":"none",
-        "ConfigDir":"config:///"
-      }
-    },
-    {
-      "PasswordAlias":{
-        "@name":"datapower",
-        "mAdminState":"enabled",
-        "Version":0
-      }
-    },
-    {
-      "PasswordAlias":{
-        "@name":"ldap-pwd",
-        "mAdminState":"enabled",
-        "Version":0
-      }
-    },
-    {
-      "PasswordAlias":{
-        "@name":"map-password",
-        "mAdminState":"enabled",
-        "Version":0
-      }
-    },
-    {
-      "PasswordAlias":{
-        "@name":"mcpKeyCorrectPass",
-        "mAdminState":"enabled",
-        "Version":0
-      }
-    },
-    {
-      "PasswordAlias":{
-        "@name":"mcpKeyIncorrectPass",
-        "mAdminState":"enabled",
-        "Version":0
-      }
-    },
-    {
-      "PasswordAlias":{
-        "@name":"mpeddi",
-        "mAdminState":"enabled",
-        "Version":0
-      }
-    },
-    {
-      "PasswordAlias":{
-        "@name":"mypat",
-        "mAdminState":"enabled",
-        "Version":0
-      }
-    },
-    {
-      "PasswordAlias":{
-        "@name":"passwordalias",
-        "mAdminState":"enabled",
-        "Version":0
-      }
-    },
-    {
-      "PasswordAlias":{
-        "@name":"rpmrhel9mp",
-        "mAdminState":"enabled",
-        "Version":0
-      }
-    },
-    {
-      "PasswordAlias":{
-        "@name":"sftpuser-rhel",
-        "mAdminState":"enabled",
-        "Version":0
-      }
-    },
-    {
-      "PasswordAlias":{
-        "@name":"test120-pwd",
-        "mAdminState":"enabled",
-        "Version":0
-      }
-    },
-    {
-      "PasswordAlias":{
-        "@name":"test_ldap_password",
-        "mAdminState":"enabled",
-        "Version":0
-      }
-    },
-    {
       "LogTarget":{
         "@name":"default-log",
         "mAdminState":"enabled",
@@ -130,11 +151,9 @@
         "Priority":"normal",
         "SoapVersion":"soap11",
         "Format":"text",
-        "EnableSearch":"off",
         "TimestampFormat":"zulu",
         "FixedFormat":"off",
         "Size":500,
-        "KafkaBufferSize":1000,
         "LocalFile":"logtemp:///default-log",
         "ArchiveMode":"rotate",
         "Rotate":3,
@@ -173,8 +192,15 @@
         "mAdminState":"enabled",
         "UserSummary":"Default User Agent",
         "MaxRedirects":8,
-        "Timeout":300,
-        "MaxBackendConnectionReuse":0
+        "Timeout":300
+      }
+    },
+    {
+      "HTTPUserAgent":{
+        "@name":"test-mp",
+        "mAdminState":"enabled",
+        "MaxRedirects":8,
+        "Timeout":300
       }
     },
     {
@@ -1053,12 +1079,6 @@
         "Retransmissions":3,
         "IdleUnmountSeconds":900,
         "MountTimeoutSeconds":30
-      }
-    },
-    {
-      "PolicyInjections":{
-        "@name":"default",
-        "mAdminState":"enabled"
       }
     },
     {
